@@ -11,167 +11,106 @@ function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-// --- Types & Mock Data ---
+import passesData from "../data/passes.json";
 
-type EventItem = {
-  id: number;
-  title: string;
-  date: string;
-  location: string;
-  imageUrl: string;
+// --- Types & Data ---
+type Pass = {
+  id: string;
+  name: string;
+  thumbnail: string;
+  basePrice: number;
+  variants: { name: string; price: number; perks: string }[];
 };
 
-const EVENTS: EventItem[] = [
-  {
-    id: 1,
-    title: "Grand Holi Waves",
-    date: "Wed 04 Mar",
-    location: "Holi wave ground",
-    imageUrl: "/image.png", // Colorful Holi Image
-  },
-  {
-    id: 2,
-    title: "Neon Nights Festival",
-    date: "Fri 06 Mar",
-    location: "City Stadium",
-    imageUrl: "/image2.png", // Event crowd
-  },
-  {
-    id: 3,
-    title: "Cultural Beats",
-    date: "Sat 07 Mar",
-    location: "Riverfront Park",
-    imageUrl: "/image3.png", // Concert
-  },
-];
-
-const AUTOPLAY_INTERVAL = 3000; // 5 seconds
+const AUTOPLAY_INTERVAL = 4000;
 
 // --- Components ---
 
 export default function Carousel() {
+  const passes: Pass[] = (passesData as any).passes || [];
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
 
-  // Logic to handle next slide with loop
   const handleNext = useCallback(() => {
-    setCurrentIndex((prev) => (prev === EVENTS.length - 1 ? 0 : prev + 1));
+    setCurrentIndex((prev) => Math.min(prev + 1, passes.length - 1));
+  }, [passes.length]);
+
+  const handlePrev = useCallback(() => {
+    setCurrentIndex((prev) => Math.max(prev - 1, 0));
   }, []);
 
-  // Logic to handle prev slide with loop
-  const handlePrev = () => {
-    setCurrentIndex((prev) => (prev === 0 ? EVENTS.length - 1 : prev - 1));
-  };
-
-  // Autoplay functionality
   useEffect(() => {
     if (isHovered) return;
-    const timer = setInterval(handleNext, AUTOPLAY_INTERVAL);
+    if (currentIndex >= passes.length - 1) return; // stop at last
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => Math.min(prev + 1, passes.length - 1));
+    }, AUTOPLAY_INTERVAL);
     return () => clearInterval(timer);
-  }, [isHovered, handleNext]);
+  }, [isHovered, currentIndex, passes.length]);
 
   return (
-    <div
-      style={{
-        backgroundImage: `url(${EVENTS[currentIndex].imageUrl})`,
-      }}
-      className={cn(
-        `relative w-full min-h-150 flex items-center justify-center  overflow-hidden font-sans text-white  bg-no-repeat bg-center bg-cover`,
-      )}
-    >
-      {/* Overlay Gradient for text readability */}
-      <div className="absolute w-full h-full  inset-0 z-10  bg-linear-to-t from-black  via-black/90 to-transparent backdrop-blur-sm" />
-      <div className=" w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-        <div className="lg:col-span-4 flex flex-col justify-center  pl-4 lg:pl-10 pt-10">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentIndex}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.4 }}
-              className="space-y-1"
-            >
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white">
-                {EVENTS[currentIndex].title}
-              </h2>
+    <div className="relative w-full min-h-150 flex items-center justify-center overflow-hidden bg-black">
+      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/90 to-transparent" />
+      <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center z-10 px-6 py-12">
+        <div className="lg:col-span-4 flex flex-col justify-center">
+          <h2 className="text-4xl font-bold text-white">{passes[currentIndex]?.name}</h2>
+          <p className="text-sm text-muted mt-2">Starting at INR {passes[currentIndex]?.basePrice}</p>
 
-              <div className="text-lg md:text-xl text-gray-200 font-medium opacity-90">
-                <span className="block">{EVENTS[currentIndex].date}</span>
-                <span className="block opacity-75">
-                  {EVENTS[currentIndex].location}
-                </span>
-              </div>
-
-              <div className="">
-                <button className="bg-[#baff29] hover:bg-[#a3e624] text-black font-bold py-2 px-7 rounded-xl transition-transform active:scale-95 uppercase tracking-wide">
-                  Get Tickets
-                </button>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Navigation Arrows */}
-          <div className="flex items-center gap-6 mt-8">
+          <div className="mt-6 flex items-center gap-4">
             <button
               onClick={handlePrev}
-              className="group p-2 rounded-full hover:bg-white/10 transition-colors"
-              aria-label="Previous Slide"
+              className="p-2 rounded-full bg-white/6 hover:bg-white/10 text-white"
+              aria-label="Previous"
             >
-              <BiLeftArrow className="w-8 h-8 text-indigo-200 group-hover:text-white transition-colors" />
+              <BiLeftArrow />
             </button>
+
+            <a
+              className="bg-primary text-primary-foreground px-4 py-2 rounded-md font-semibold"
+              href={`https://wa.me/919638770089?text=${encodeURIComponent(
+                `I want to buy ${passes[currentIndex]?.name}`,
+              )}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Buy via WhatsApp
+            </a>
+
             <button
               onClick={handleNext}
-              className="group p-2 rounded-full hover:bg-white/10 transition-colors"
-              aria-label="Next Slide"
+              className="p-2 rounded-full bg-white/6 hover:bg-white/10 text-white"
+              aria-label="Next"
             >
-              <BiRightArrow className="w-8 h-8 text-indigo-200 group-hover:text-white transition-colors" />
+              <BiRightArrow />
             </button>
+          </div>
+
+          <div className="mt-6 flex gap-2">
+            {passes.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => setCurrentIndex(idx)}
+                className={`w-2 h-2 rounded-full ${idx === currentIndex ? "bg-primary" : "bg-white/20"}`}
+                aria-label={`Go to slide ${idx + 1}`}
+              />
+            ))}
           </div>
         </div>
 
         <div
-          className="lg:col-span-8 overflow-visible relative min-h-100"
+          className="lg:col-span-8 overflow-hidden rounded-3xl"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
-          <div className="w-full  overflow-hidden rounded-3xl">
-            <motion.div
-              className="flex gap-6"
-              animate={{
-                // -100% * index would slide a full width.
-                // We want to slide by the width of the card + the gap.
-                // We can achieve this easily by using flex percentages.
-                x: `-${currentIndex * 88}%`,
-              }}
-              transition={{
-                type: "spring",
-                stiffness: 300,
-                damping: 30,
-                duration: 10,
-              }}
-            >
-              {EVENTS.map((event, index) => (
-                <motion.div
-                  key={event.id}
-                  // 85% width allows the next image (the remaining 15%) to peek in
-                  className={cn(
-                    "relative shrink-0 w-[85%]  aspect-video rounded-3xl overflow-hidden -white/20 shadow-lg transition-all duration-400",
-                    // Make inactive slides slightly dim/smaller if desired
-                    index !== currentIndex &&
-                      "opacity-90 scale-80 origin-left transition-all duration-400",
-                  )}
-                >
-                  <Image
-                    src={event.imageUrl}
-                    alt={event.title}
-                    fill
-                    className="object-cover"
-                    priority={index === 0}
-                  />
-                </motion.div>
-              ))}
-            </motion.div>
+          <div className="w-full h-[360px] relative">
+            {passes.map((p, idx) => (
+              <div
+                key={p.id}
+                className={`absolute inset-0 transition-opacity duration-500 ${idx === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0"}`}
+              >
+                <img src={p.thumbnail} alt={p.name} className="w-full h-full object-cover rounded-3xl" />
+              </div>
+            ))}
           </div>
         </div>
       </div>

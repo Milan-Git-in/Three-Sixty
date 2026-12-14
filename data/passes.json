@@ -1,0 +1,35 @@
+{
+  "passes": [
+    {
+      "id": "pass-1",
+      "name": "Weekend VIP Pass",
+      "thumbnail": "/image.png",
+      "basePrice": 1999,
+      "variants": [
+        {
+          "name": "Standard",
+          "price": 1999,
+          "perks": "- Access to all weekend events\n- Standard seating\n- 1x free beverage"
+        },
+        {
+          "name": "VIP",
+          "price": 2999,
+          "perks": "- Priority entry\n- VIP lounge access\n- 2x free beverages\n- Meet & Greet"
+        }
+      ]
+    },
+    {
+      "id": "pass-2",
+      "name": "Festival VVIP Pass",
+      "thumbnail": "/image2.png",
+      "basePrice": 4999,
+      "variants": [
+        {
+          "name": "VVIP",
+          "price": 4999,
+          "perks": "- Front row access\n- Backstage tour\n- Complimentary meals\n- Exclusive merch"
+        }
+      ]
+    }
+  ]
+}

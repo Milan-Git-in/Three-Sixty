@@ -109,9 +109,7 @@ const item = {
 const Grids = () => {
   return (
     <div className="justify-self-center max-w-[85vw]">
-      <h1 className="text-2xl font-semibold text-white mb-4">
-        Choose from your favorite
-      </h1>
+      <h1 className="text-2xl font-semibold text-white mb-4">Featured Artists</h1>
       <motion.div
         className="grid grid-cols-2 gap-4 mb-20"
         variants={container}
@@ -123,7 +121,7 @@ const Grids = () => {
           <motion.div
             key={itemData.id}
             variants={item}
-            className={`p-4 relative flex items-top justify-start rounded-lg ${itemData.bgclass}`}
+            className={`p-4 relative flex items-top justify-start rounded-lg bg-black border border-white/4`}
           >
             <h2 className={`text-xl font-bold ${itemData.h1class}`}>
               {itemData.h1}

@@ -13,9 +13,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "360 Events",
+  title: "360 Group",
   description: "Discover and Share Events Around You",
 };
+
 
 export default function RootLayout({
   children,

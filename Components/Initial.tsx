@@ -63,7 +63,7 @@ const Initial = () => {
           animate={text}
           className="text-5xl font-bold text-white whitespace-nowrap"
         >
-          360 Events
+          360 Group
         </motion.h1>
       </div>
 

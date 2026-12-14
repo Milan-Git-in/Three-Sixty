@@ -14,7 +14,7 @@ const Header = () => {
             height={50}
             className="my-2"
           />
-          <h1 className="text-white text-2xl m-2 font-semibold">360 Events</h1>
+          <h1 className="text-white text-2xl m-2 font-semibold">360 Group</h1>
         </div>
         <div className="bg-neutral-900 w-[40vw] gap-3 h-10 rounded-4xl flex items-center px-2 max-w-100">
           <IoMdPin className="size-5" />

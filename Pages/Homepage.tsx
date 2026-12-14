@@ -1,4 +1,5 @@
 import Header from "@/Components/Header";
+import Carousel from "@/Components/Carousel";
 import Events from "@/Components/Events";
 import Popular from "@/Components/Popular";
 import Grids from "@/Components/Grids";
@@ -8,8 +9,8 @@ const Homepage = () => {
   return (
     <>
       <Header />
+      <Carousel />
       <Popular />
-      {/* <Carousel /> */}
       <Events />
       <Grids />
       <Footer />
